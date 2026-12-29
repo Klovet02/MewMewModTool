@@ -1,0 +1,101 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.9.0" />
+        <PackageReference Include="xunit" Version="2.9.3" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="4.0.0">
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+            <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="coverlet.collector" Version="10.0.1">
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+            <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\UndertaleModLib\UndertaleModLib.csproj" />
+      <Compile Include="..\UndertaleModTool\Editors\UndertaleRoomEditor\room_layer_selection.cs" Link="RoomLayerSelection.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\UndertaleRoomEditor\room_tile_signature.cs" Link="room_tile_signature.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\UndertaleRoomEditor\tile_palette_selection.cs" Link="TilePaletteSelection.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\UndertaleRoomEditor\room_element_rows.cs" Link="RoomElementRows.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\UndertaleRoomEditor\room_group_edit.cs" Link="RoomGroupEdit.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\UndertaleRoomEditor\room_appearance_assignments.cs" Link="RoomAppearanceAssignments.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\UndertaleRoomEditor\room_instance_appearance.cs" Link="RoomInstanceAppearance.cs" />
+      <Compile Include="..\UndertaleModTool\error_log.cs" Link="error_log.cs" />
+      <Compile Include="..\UndertaleModTool\help_files.cs" Link="help_files.cs" />
+      <Compile Include="..\UndertaleModTool\welcome_palette.cs" Link="welcome_palette.cs" />
+      <Compile Include="..\UndertaleModTool\texture_page_clean.cs" Link="TextureReferenceCleanup.cs" />
+      <Compile Include="..\UndertaleModTool\Util\durable_log.cs" Link="DurableLog.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\UndertaleRoomEditor\mini_event_switch.cs" Link="mini_event_switch.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\UndertaleRoomEditor\room_definition_events.cs" Link="RoomDefinitionEvents.cs" />
+      <Compile Include="..\UndertaleModTool\gml_longname.cs" Link="GmlResourceNames.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\call_context.cs" Link="FeatherCallContext.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\func_docs.cs" Link="FeatherFunctionDocs.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\dialogue_faces.cs" Link="FeatherDialogueFaces.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\dialogue_overflow.cs" Link="DialogueOverflow.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\overflow_ui.cs" Link="FeatherDialogueOverflow.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\random_range.cs" Link="FeatherRandomRange.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\resource_cache.cs" Link="FeatherResourceCache.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\instance_inference.cs" Link="FeatherInstanceInference.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\feather_assignment_diagnostics.cs" Link="FeatherAssignmentDiagnostics.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\feather_syntax_diagnostics.cs" Link="FeatherSyntaxDiagnostics.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\feather_member_diagnostics.cs" Link="FeatherMemberDiagnostics.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\feather_diagnostic_stages.cs" Link="FeatherDiagnosticStages.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\feather_diagnostic_scope.cs" Link="FeatherDiagnosticScope.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\split_nav.cs" Link="split_nav.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\split_code_navigation.cs" Link="SplitCodeNavigation.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\split_code_history.cs" Link="SplitCodeHistory.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\loc_comments.cs" Link="loc_comments.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\localization_files.cs" Link="localization_files.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\loc_doc.cs" Link="loc_doc.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\gml_with_scope.cs" Link="GmlWithAutocompleteScope.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\member_popup.cs" Link="member_popup.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\object_members.cs" Link="FeatherObjectMembers.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\member_cache.cs" Link="FeatherMemberCache.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\completion_cache.cs" Link="FeatherCompletionCache.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\code_snippets.cs" Link="FeatherSnippets.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\embedded_declarations.cs" Link="FeatherEmbeddedDeclarations.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\member_completion.cs" Link="FeatherMemberCompletion.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\func_arity.cs" Link="FeatherFunctionArity.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\project_functions.cs" Link="FeatherProjectFunctions.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\dr_names.cs" Link="DeltaruneSemanticNameIndex.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\flag_rows.cs" Link="FlagListRows.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\dr_flag_ranges.cs" Link="DeltaruneFlagArrayRangeDetector.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\plot_store.cs" Link="PlotDescriptionStore.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\dr_plot_docs.cs" Link="DeltaruneVanillaPlotDescriptions.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\ut_plot_docs.cs" Link="UndertaleVanillaPlotDescriptions.cs" />
+      <Compile Include="..\UndertaleModTool\Editors\gml_packed_color.cs" Link="GmlPackedColorLiteral.cs" />
+      <Compile Include="..\UndertaleModTool\asset_collection_store.cs" Link="AssetCollectionStore.cs" />
+      <Compile Include="..\UndertaleModTool\asset_collection_move.cs" Link="AssetCollectionHierarchyMove.cs" />
+      <Compile Include="..\UndertaleModTool\asset_shortcut_move.cs" Link="AssetCollectionShortcutMove.cs" />
+      <Compile Include="..\UndertaleModTool\asset_script_shortcut.cs" Link="AssetCollectionScriptShortcut.cs" />
+      <Compile Include="..\UndertaleModTool\asset_folders.cs" Link="asset_folders.cs" />
+      <Compile Include="..\UndertaleModTool\asset_folder_set.cs" Link="NativeAssetFolderAssignment.cs" />
+      <Compile Include="..\UndertaleModTool\asset_cache.cs" Link="NativeAssetCategoryMembershipCache.cs" />
+      <Compile Include="..\UndertaleModTool\script_child_grouping.cs" Link="ScriptHierarchyGrouping.cs" />
+      <Compile Include="..\UndertaleModTool\script_tree.cs" Link="script_tree.cs" />
+      <Compile Include="..\UndertaleModTool\atomic_write.cs" Link="AtomicFileWrite.cs" />
+      <Compile Include="..\UndertaleModTool\Docking\Core\dock_layout.cs" Link="DockLayout.cs" />
+      <Compile Include="..\UndertaleModTool\Docking\Core\dock_layout_io.cs" Link="dock_layout_io.cs" />
+      <Compile Include="..\UndertaleModTool\Collaboration\asset_rename.cs" Link="AssetRename.cs" />
+      <Compile Include="..\UndertaleModTool\Collaboration\asset_rename.win.cs" Link="AssetRename.Win.cs" />
+      <Compile Include="..\UndertaleModTool\Collaboration\mewsrc_check.cs" Link="AssetRenameSourceValidation.cs" />
+      <Compile Include="..\UndertaleModTool\Collaboration\object_event_code_planner.cs" Link="ObjectEventCodeNamePlanner.cs" />
+      <Compile Include="..\UndertaleModTool\Collaboration\resource_transaction.cs" Link="ResourceTransaction.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\game_profiles.cs" Link="FeatherGameProfiles.cs" />
+      <Compile Include="..\UndertaleModTool\Metadata\private_config.cs" Link="PrivateConfiguration.cs" />
+      <Compile Include="..\UndertaleModTool\asset_folder_drop.cs" Link="DroppedAssetFolder.cs" />
+      <Compile Include="..\UndertaleModTool\gml_drop.cs" Link="DroppedGmlFile.cs" />
+      <Compile Include="..\UndertaleModTool\Search\search_queries.cs" Link="NativeSearchQueries.cs" />
+    </ItemGroup>
+
+</Project>

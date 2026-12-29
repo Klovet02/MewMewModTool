@@ -1,0 +1,4 @@
+Source: https://github.com/tennaproject/tenna-editor/blob/be9fb3a7d9de928d649e78bf1285425fdc07c775/src/data/plot-points.ts
+Copyright (c) 2025-2026 jjezewski
+License: TennaEditor-LICENSE.txt
+Adaptation: src/Core/DeltaruneVanillaPlotDescriptions.cs converts the plot data to C# dictionaries, retaining chapter, value, display name, description and unused status.

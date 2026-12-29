@@ -1,0 +1,160 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UndertaleModTool"
+        xmlns:UndertaleModTool="clr-namespace:UndertaleModTool"
+        x:Class="UndertaleModTool.Windows.SearchInCodeView"
+        mc:Ignorable="d" d:DesignHeight="500" d:DesignWidth="800"
+        FocusManager.FocusedElement="{Binding ElementName=SearchTextBox}">
+    <UserControl.Resources>
+        <local:ContextMenuDark x:Key="ListViewItemContextMenu">
+            <MenuItem Header="Open" Click="MenuItemOpen_Click"/>
+            <MenuItem Header="Open in new tab" Click="MenuItemOpenInNewTab_Click"/>
+            <MenuItem Header="Copy" Command="Copy"/>
+            <MenuItem Header="Copy all" Click="MenuItemCopyAll_Click"/>
+        </local:ContextMenuDark>
+        <BooleanToVisibilityConverter x:Key="BoolToVisConverter"/>
+    </UserControl.Resources>
+    <DockPanel>
+        <StatusBar DockPanel.Dock="Bottom" Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}">
+            <StatusBarItem>
+                <TextBlock Name="StatusBarTextBlock" TextWrapping="Wrap"/>
+            </StatusBarItem>
+        </StatusBar>
+        <Grid x:Name="SearchLayout" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition x:Name="SearchControlsRow" Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition x:Name="FlagDescriptionRow" Height="0"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition x:Name="ResultsRow" Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition x:Name="OptionsRow" Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <ScrollViewer x:Name="OptionsScroller" Grid.Row="0" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <local:ComboBoxDark x:Name="ModeSelector" Grid.Row="0" MinHeight="27" Margin="0,0,0,8"/>
+                        <local:TextBoxDark x:Name="SearchTextBox" Grid.Row="1" TextWrapping="Wrap" AcceptsReturn="True" Height="26"
+                                           VerticalScrollBarVisibility="Auto" PreviewKeyDown="SearchTextBox_PreviewKeyDown"/>
+                        <StackPanel x:Name="ReplacementControls" Grid.Row="2" Visibility="Collapsed">
+                            <StackPanel x:Name="StandardReplacementControls">
+                                <TextBlock Text="Replace with" Margin="0,0,0,4"/>
+                                <local:TextBoxDark x:Name="ReplacementText" MinHeight="24"/>
+                            </StackPanel>
+                            <WrapPanel Margin="0,7,0,4">
+                                <CheckBox x:Name="RenameFunctions" Content="Rename functions" Margin="0,0,12,0"/>
+                                <CheckBox x:Name="CurrentObjectOnly" Content="Current code scope only"/>
+                            </WrapPanel>
+                            <ScrollViewer x:Name="BatchRenameControls" Visibility="Collapsed" MaxHeight="220" VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Text="Renames" Margin="0,0,0,4"/>
+                                    <local:ComboBoxDark x:Name="RenameCount" IsEditable="True" MinWidth="85" MaxWidth="115" HorizontalAlignment="Left"/>
+                                    <StackPanel x:Name="RenameRows" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </StackPanel>
+                        <WrapPanel x:Name="CodeOptionsPanel" Grid.Row="3" Margin="0,5,0,4">
+                            <CheckBox Name="CaseSensitiveCheckBox" Content="Case sensitive" Margin="0,2,8,2"/>
+                            <CheckBox Name="RegexSearchCheckBox" Content="Regex search" Margin="0,2,8,2"/>
+                            <CheckBox Name="MultilineRegexCheckBox" Content="Multiline regex" Margin="0,2,8,2"
+                                      Visibility="{Binding IsChecked, ElementName=RegexSearchCheckBox, Converter={StaticResource BoolToVisConverter}}"/>
+                            <CheckBox Name="InAssemblyCheckBox" Content="In assembly" Margin="0,2,8,2"/>
+                            <CheckBox Name="ExcludeCommentsCheckBox" Content="Exclude comments" Margin="0,2,8,2">
+                                <CheckBox.Style>
+                                    <Style TargetType="CheckBox" BasedOn="{StaticResource MewMewCheckBoxStyle}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsChecked, ElementName=InAssemblyCheckBox}" Value="True">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </CheckBox.Style>
+                            </CheckBox>
+                            <CheckBox Name="ExcludeStringsCheckBox" Content="Exclude strings" Margin="0,2,8,2">
+                                <CheckBox.Style>
+                                    <Style TargetType="CheckBox" BasedOn="{StaticResource MewMewCheckBoxStyle}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsChecked, ElementName=InAssemblyCheckBox}" Value="True">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </CheckBox.Style>
+                            </CheckBox>
+                        </WrapPanel>
+                        <WrapPanel x:Name="SpriteOptionsPanel" Grid.Row="3" Visibility="Collapsed" Margin="0,5,0,4">
+                            <CheckBox Name="SpriteRegexCheckBox" Content="Regex search" Margin="0,2,8,2"/>
+                            <CheckBox Name="SpriteCaseCheckBox" Content="Case sensitive" IsChecked="True" Margin="0,2,8,2"/>
+                        </WrapPanel>
+                        <Expander Name="FilterByNameExpander" Grid.Row="4" Margin="0,0,0,6" Header="Filter by code name" IsExpanded="False">
+                            <StackPanel x:Name="NameFilterPanel" Orientation="Horizontal" Margin="0,2,0,0">
+                                <local:TextBoxDark x:Name="NameFilterTextBox" AcceptsReturn="False" Width="180" HorizontalAlignment="Left" MinHeight="22" Margin="0,0,6,3"/>
+                                <WrapPanel>
+                                    <CheckBox Name="NameCaseSensitiveCheckBox" Content="Case sensitive" Margin="0,2,8,2"/>
+                                    <CheckBox Name="NameRegexSearchCheckBox" Content="Regex search" Margin="0,2,8,2"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Expander>
+                    </Grid>
+                </ScrollViewer>
+                <WrapPanel x:Name="ActionBar" Grid.Row="1" Margin="0,3,0,6">
+                    <local:ButtonDark x:Name="SearchButton" Content="Search" MinWidth="96" MinHeight="28"
+                                      FontSize="13" Padding="10,3" Margin="0,0,6,0" Click="SearchButton_Click"/>
+                    <local:ButtonDark x:Name="ReplaceButton" Content="Replace All" MinWidth="96" MinHeight="28"
+                                      FontSize="13" Padding="10,3" Visibility="Collapsed" IsEnabled="False"/>
+                </WrapPanel>
+            </Grid>
+            <ListView Name="ResultsListView" Grid.Row="4" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}">
+                <ListView.CommandBindings>
+                    <CommandBinding Command="Copy" Executed="CopyCommand_Executed"/>
+                </ListView.CommandBindings>
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="true">
+                                <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.InactiveSelectionHighlightBrushKey}}" />
+                                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+                            </Trigger>
+                        </Style.Triggers>
+                        <EventSetter Event="MouseDoubleClick" Handler="ListViewItem_MouseDoubleClick"/>
+                        <EventSetter Event="PreviewMouseDown" Handler="ListViewItem_PreviewMouseDown"/>
+                        <EventSetter Event="KeyDown" Handler="ListViewItem_KeyDown"/>
+                        <Setter Property="FontFamily" Value="Consolas"/>
+                        <Setter Property="ContextMenu" Value="{StaticResource ListViewItemContextMenu}"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="ToolTip" Value="{Binding DisplayText}"/>
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding DisplayText}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="3,2"/>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <GridSplitter x:Name="FlagDescriptionSplitter" Grid.Row="3" Height="5"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                          ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                          Background="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"
+                          Visibility="Collapsed"/>
+            <ScrollViewer x:Name="FlagDescriptionPane" Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed"
+                          Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}">
+                <TextBlock Name="FlagDescriptionTextBlock" TextWrapping="Wrap" Margin="5"/>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</UserControl>

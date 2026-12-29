@@ -1,0 +1,4 @@
+UNDERTALE flag names: https://github.com/utdrwiki/code-viewer/blob/master/data/undertale/flags.json
+Source blob: 69080346fc346dd88349057a50fb5699c0de824e
+Copyright and license: UndertaleWiki-CodeViewer-LICENSE.txt
+Research reference: https://jacky720.github.io/FloweysTimeMachine/help.html

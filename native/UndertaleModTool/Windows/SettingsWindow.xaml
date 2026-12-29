@@ -1,0 +1,188 @@
+﻿<mew:MewWindow xmlns:mew="clr-namespace:UndertaleModTool" x:Class="UndertaleModTool.SettingsWindow"
+        IsVisibleChanged="Window_IsVisibleChanged"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UndertaleModTool"
+        mc:Ignorable="d"
+        Title="Settings" Height="Auto" Width="960" SizeToContent="Height" WindowStartupLocation="CenterOwner" UseLayoutRounding="False">
+    <mew:MewWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Controls/TransparencyGridBrush.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </mew:MewWindow.Resources>
+    <ScrollViewer x:Name="SettingsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid x:Name="SettingsRootGrid" Margin="10">
+            <Grid.Resources>
+                <Style TargetType="{x:Type Label}">
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Margin" Value="3"/>
+                </Style>
+                <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Margin" Value="3"/>
+                </Style>
+                <Style TargetType="{x:Type local:TextBoxDark}" BasedOn="{StaticResource MewMewTextBoxDarkStyle}">
+                    <Setter Property="Margin" Value="3"/>
+                </Style>
+                <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource MewMewCheckBoxStyle}">
+                    <Setter Property="Margin" Value="3"/>
+                </Style>
+                <Style TargetType="{x:Type local:ButtonDark}" BasedOn="{StaticResource MewMewButtonDarkStyle}">
+                    <Setter Property="Margin" Value="3"/>
+                </Style>
+            </Grid.Resources>
+            <StackPanel x:Name="SettingsRootStack" Grid.IsSharedSizeScope="True">
+                <Grid x:Name="Gms1PathRow" ToolTip="Required only if you want to use the Studio runner rather than the .exe or run the game under debugger.">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition SharedSizeGroup="g1" Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label>GameMaker: Studio 1.4 path:</Label>
+                    <local:TextBoxDark Grid.Column="1" Text="{Binding GameMakerStudioPath}"/>
+                </Grid>
+
+                <Grid x:Name="Gms2PathRow" ToolTip="Required only if you want to run GMS2 games using the Studio runner rather than the .exe">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition SharedSizeGroup="g1" Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label>GameMaker Studio 2 runtimes path:</Label>
+                    <local:TextBoxDark Grid.Column="1" Text="{Binding GameMakerStudio2RuntimesPath}"/>
+                </Grid>
+                <Grid x:Name="WindowPlacementRow">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <CheckBox x:Name="RememberWindowPlacementsCheck" IsChecked="{Binding RememberWindowPlacements}" Content="Remember last window position and size" ToolTip="Whether to restore window position and size when launching a new tool instance. Disabled by default."/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                    </StackPanel>
+                </Grid>
+                <Separator Margin="0,8"/>
+                <Grid x:Name="MainColumnsGrid">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <GroupBox Margin="8,2,8,8" Padding="8,5,8,8">
+                        <StackPanel>
+                            <StackPanel.Resources>
+                                <Style TargetType="CheckBox" BasedOn="{StaticResource MewMewCheckBoxStyle}">
+                                    <Setter Property="Margin" Value="0,1,0,1"/>
+                                    <Setter Property="MinHeight" Value="30"/>
+                                    <Setter Property="Padding" Value="0,2,0,2"/>
+                                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                </Style>
+                                <Style TargetType="local:ButtonDark" BasedOn="{StaticResource MewMewButtonDarkStyle}">
+                                    <Setter Property="Margin" Value="0,2,0,5"/>
+                                    <Setter Property="Padding" Value="8,3,8,3"/>
+                                </Style>
+                            </StackPanel.Resources>
+                            <TextBlock Text="MewMewModTool editor features" FontWeight="Bold" Margin="0,0,0,4"/>
+                        <StackPanel x:Name="ThemeRow" Orientation="Horizontal" Margin="0,2,0,5">
+                            <TextBlock Text="UI theme:" Width="110" VerticalAlignment="Center" Margin="0"/>
+                            <local:ComboBoxDark ItemsSource="{Binding ThemeChoices}" DisplayMemberPath="Name" SelectedValuePath="Key"
+                                                x:Name="ThemeSelector" SelectedValue="{Binding SelectedTheme, Mode=TwoWay}" Width="180" ToolTip="Choose a theme. Customize colors in Theme settings."/>
+                        </StackPanel>
+                        <local:ButtonDark x:Name="ThemeSettingsButton" Click="ThemeSettings_Click" HorizontalAlignment="Left" Padding="8,2,8,2" ToolTip="Customize UI and code editor colors.">Theme settings…</local:ButtonDark>
+                            <local:ButtonDark x:Name="GameMakerAppearanceButton" Click="GameMakerAppearance_Click" HorizontalAlignment="Left" ToolTip="Make Mew Mew resemble GameMaker slightly more.">GameMaker-like…</local:ButtonDark>
+                            <local:ButtonDark x:Name="NicheTweaksButton" Click="NicheTweaks_Click" HorizontalAlignment="Left">Niche Tweaks…</local:ButtonDark>
+                            <local:ButtonDark x:Name="AppDataButton" Click="AppDataButton_Click" HorizontalAlignment="Left" ToolTip="Open MewMewModTool's Local AppData folder.">Open Mew Mew Application Folder</local:ButtonDark>
+                            <ContentControl x:Name="UiScaleSettings"/>
+                            <StackPanel x:Name="IconSizeRow" Orientation="Horizontal" Margin="0,2,0,5">
+                                <TextBlock Text="Icon size:" Width="110" VerticalAlignment="Center" Margin="0"/>
+                                <local:ComboBoxDark Width="180" SelectedValuePath="Content" SelectedValue="{Binding AssetBrowserIconSize, Mode=TwoWay}" ToolTip="{local:asset_browser_text 'Change Asset Browser category icon size.'}">
+                                    <ComboBoxItem Content="Small"/>
+                                    <ComboBoxItem Content="Medium"/>
+                                    <ComboBoxItem Content="Large"/>
+                                </local:ComboBoxDark>
+                            </StackPanel>
+                            <CheckBox x:Name="collaborationAssetStatus" Content="Collaboration status indicators" ToolTip="Show status indicators for resources changed in Collaboration." Visibility="Collapsed"/>
+                            <CheckBox x:Name="HierarchicalScriptsCheck" IsChecked="{Binding HierarchicalScripts}" Content="Group script functions under Scripts" ToolTip="{local:asset_browser_text 'Group scripts and their functions under Scripts instead of Code. Typing in the Asset Browser opens matching scripts.'}"/>
+                            <CheckBox x:Name="NativeCategoryFoldersCheck" IsChecked="{Binding NativeCategoryFolders}" Content="{local:asset_browser_text 'Native Asset Browser folders'}" ToolTip="Organize resources into folders within their original categories."/>
+                            <CheckBox x:Name="sharedNativeFolders" Content="Share folders through Collaboration" ToolTip="Share custom folder layouts through Collaboration." Visibility="Collapsed"/>
+                            <local:ButtonDark x:Name="reviewSharedFolders" HorizontalAlignment="Left" Visibility="Collapsed">Review shared folder layout…</local:ButtonDark>
+                            <ContentControl x:Name="ObjectInspectorSetting"/>
+                            <CheckBox x:Name="GameMakerDockLayoutCheck" IsChecked="{Binding GameMakerDockLayout}" Content="GameMaker-style dock layout" ToolTip="{local:asset_browser_text 'Move the Asset Browser to the right and show an Inspector on the left.'}"/>
+                            <CheckBox x:Name="SaveExtensionlessWinBackupCheck" IsChecked="{Binding save_win_backup}" Content="Save extensionless .win recovery copy" ToolTip="After saving, keep a recovery copy next to the .win (data.win becomes data_win)."/>
+                            <local:ButtonDark x:Name="WinMirrorButton" Click="ConfigureWinMirror_Click" HorizontalAlignment="Left" ToolTip="Save a copy of the data file to a separate folder. Each game profile can have its own mirror. Two MINDWAVE projects can have different mirrors.">Configure per-game data file mirror…</local:ButtonDark>
+                            <DockPanel x:Name="AsepritePathRow" LastChildFill="True" Margin="0,2,0,3" MinHeight="30">
+                                <TextBlock Text="Aseprite path:" Width="128" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                                <local:ButtonDark Click="browse_aseprite" Content="..." DockPanel.Dock="Right"/>
+                                <local:TextBoxDark x:Name="AsepritePathDisplay" IsReadOnly="True" MinWidth="160" VerticalContentAlignment="Center"/>
+                            </DockPanel>
+                            <DockPanel x:Name="AudacityPathRow" LastChildFill="True" Margin="0,2,0,3" MinHeight="30">
+                                <TextBlock Text="Audacity path:" Width="128" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                                <local:ButtonDark Click="browse_audacity" Content="..." DockPanel.Dock="Right"/>
+                                <local:TextBoxDark x:Name="AudacityPathDisplay" IsReadOnly="True" MinWidth="160" VerticalContentAlignment="Center"/>
+                            </DockPanel>
+                            <DockPanel x:Name="GmlivePathRow" LastChildFill="True" Margin="0,2,0,3" MinHeight="30">
+                                <TextBlock Text="GMLive path:" Width="128" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                                <local:ButtonDark Click="browse_gmlive" Content="..." DockPanel.Dock="Right"/>
+                                <local:TextBoxDark x:Name="GmlivePathDisplay" IsReadOnly="True" MinWidth="160" VerticalContentAlignment="Center"/>
+                            </DockPanel>
+                            <CheckBox x:Name="GmliveAllLiveCheck" Content="Auto-hook all code for Live (Experimental)" Margin="0,2,0,4" Click="toggle_gmlive_all_live"/>
+                            <ContentControl x:Name="MusicSettings"/>
+                            <ContentControl x:Name="DiscordPresenceSettings"/>
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Grid.Column="1" Margin="8,2,8,8" Padding="8,5,8,8">
+                        <StackPanel>
+                            <TextBlock Text="GameMaker-style GML editor features" FontWeight="Bold" Margin="0,0,0,4"/>
+                            <local:ButtonDark x:Name="CodeEditorSettingsButton" Click="CodeEditorSettings_Click" HorizontalAlignment="Left" Margin="0,2,0,5" Padding="8,3,8,3" ToolTip="Configure editing behavior, Mewsrc, diagnostics and syntax colors.">Code Editor settings…</local:ButtonDark>
+                            <ContentControl x:Name="CodeFeatureSettings"/>
+                        </StackPanel>
+                    </GroupBox>
+                </Grid>
+                <Separator Margin="0,8"/>
+                <Grid x:Name="GlobalGridSection">
+                    <Grid Grid.IsSharedSizeScope="True">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                            <Grid ToolTip="This option globally overrides the automatic assignment of a room's grid width based on the most used tile's width in that room.">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition SharedSizeGroup="g2" Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Name="gridWidthCheckbox" IsChecked="{Binding GridWidthEnabled}" Content="Global grid width" />
+                                <local:TextBoxDark Grid.Column="1" IsEnabled="{Binding ElementName=gridWidthCheckbox, Path=IsChecked}" Text="{Binding GlobalGridWidth}"/>
+                            </Grid>
+                            <Grid ToolTip="This option globally overrides the automatic assignment of a room's grid height based on the most used tile's height in that room.">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition SharedSizeGroup="g2" Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Name="gridHeightCheckbox" IsChecked="{Binding GridHeightEnabled}" Content="Global grid height"/>
+                                <local:TextBoxDark  Grid.Column="1" IsEnabled="{Binding ElementName=gridHeightCheckbox, Path=IsChecked}" Text="{Binding GlobalGridHeight}"/>
+                            </Grid>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="1">
+                            <Grid ToolTip="This option globally overrides the automatic assignment of a room's grid thickness.">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition SharedSizeGroup="g2" Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Name="gridThicknessCheckBox" IsChecked="{Binding GridThicknessEnabled}" Content="Global grid thickness"/>
+                                <local:TextBoxDark Grid.Column="1" IsEnabled="{Binding ElementName=gridThicknessCheckBox, Path=IsChecked}" Text="{Binding GlobalGridThickness}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+                <local:ButtonDark Click="UpdateAppButton_Click" HorizontalAlignment="Right" x:Name="UpdateAppButton"
+                                  Visibility="{Binding UpdaterButtonVisibility}">Update app to latest commit</local:ButtonDark>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</mew:MewWindow>

@@ -1,0 +1,4 @@
+Source: https://github.com/Cofeiini/UndertaleSaveEditor/tree/f68ea33f9e7d7bf5aecdc2d333c8dc89d8ef55fe
+Mapping: src/core/tools.h (PlotEdit::indexes), src/core/tools.cpp (PlotEdit::PlotEdit), src/helpers.h (display names).
+License: GNU General Public License v3.0 (LICENSE.txt).
+Adaptation: src/Core/UndertaleVanillaPlotDescriptions.cs converts the original approximate progression descriptions and plot values to a C# dictionary, expanding the original name substitutions.
